@@ -1,0 +1,789 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="generator" content="Astro v6.3.5"><link rel="icon" type="image/svg+xml" href="/breast-mri-radiomics-reader-agreement/favicon.svg"><title>Supplementary material | Breast MRI Radiomics</title><script>
+      const themeKey = "breast-mri-theme";
+      const root = document.documentElement;
+      try {
+        const savedTheme = localStorage.getItem(themeKey);
+        if (savedTheme === "light" || savedTheme === "dark") {
+          root.dataset.theme = savedTheme;
+        }
+      } catch {
+        // The control still works for the current page if storage is unavailable.
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const control = document.querySelector("#site-theme");
+        const selected = root.dataset.theme ?? "system";
+        control.querySelector(`input[value="${selected}"]`).checked = true;
+        control.addEventListener("change", (event) => {
+          const theme = event.target.value;
+          if (theme === "system") {
+            delete root.dataset.theme;
+          } else {
+            root.dataset.theme = theme;
+          }
+          try {
+            localStorage.setItem(themeKey, theme);
+          } catch {
+            // The theme has already been applied.
+          }
+        });
+        control.hidden = false;
+      });
+    </script><link rel="stylesheet" href="/breast-mri-radiomics-reader-agreement/_astro/Wide.CWwpGgBq.css"></head> <body> <a class="skip" href="#main">Skip to content</a> <header class="masthead"> <div class="shell masthead-inner"> <a class="wordmark" href="/breast-mri-radiomics-reader-agreement/">Breast MRI <span>Radiomics</span></a> <nav aria-label="Study navigation"> <a href="/breast-mri-radiomics-reader-agreement/">Study</a> <a href="/breast-mri-radiomics-reader-agreement/#results">Results</a> <a href="/breast-mri-radiomics-reader-agreement/supplement/" aria-current="page">Supplement</a> </nav> <fieldset id="site-theme" class="theme-control" hidden> <legend class="sr-only">Theme</legend> <label title="System theme"> <input class="sr-only" type="radio" name="theme" value="system" aria-label="System"> <span class="theme-icon"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M4 5h16v11H4z M9 20h6 M12 16v4"></path> </svg> </span> </label><label title="Light theme"> <input class="sr-only" type="radio" name="theme" value="light" aria-label="Light"> <span class="theme-icon"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"></path> </svg> </span> </label><label title="Dark theme"> <input class="sr-only" type="radio" name="theme" value="dark" aria-label="Dark"> <span class="theme-icon"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"></path> </svg> </span> </label> </fieldset> </div> </header> <main id="main">  <header class="shell supplement-header"> <a class="back-link" href="/breast-mri-radiomics-reader-agreement/">← Back to study</a> <h1>Supplementary material</h1> <p>Reader agreement by sequence and cross-reader generalization in a two-radiologist study</p> <nav aria-label="Supplement contents"> <a href="#reader-agreement">Reader agreement</a> <a href="#feature-selection-strategies">Feature selection</a> <a href="#reproducible-feature-clusters">Reproducible clusters</a> <a href="#pre-specification">Pre-specification</a> </nav> </header> <article class="prose supplement-content"> <p>All analyses use the 127 independent lesions of 48
+patients (125 with a BI-RADS label) unless stated otherwise. Features
+are the 107 PyRadiomics features per MRI source; AUC values refer to
+models trained on the first reader’s masks and tested on the second
+reader’s masks.</p>
+<h2 id="reader-agreement">Reader agreement</h2>
+<p>Supplementary <a href="#_Reftagr">Table S1</a> gives the mean ICC and the share of
+features with a lower confidence bound of at least 0.75 for every
+feature family and MRI source, and Supplementary <a href="#_Refficcdist">Figure
+S1</a> shows the distribution of the feature-level ICC.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" role="region" aria-label="Scrollable study table" tabindex="0"> <table> <thead><tr><th><strong>Feature family</strong></th><th style="text-align:center"><strong>Pre</strong></th><th style="text-align:center"><strong>Post1</strong></th><th style="text-align:center"><strong>Post2</strong></th><th style="text-align:center"><strong>T2</strong></th><th style="text-align:center"><strong>ADC</strong></th></tr></thead><tbody><tr><td>Shape</td><td style="text-align:center">0.87 (64)</td><td style="text-align:center">0.87 (64)</td><td style="text-align:center">0.87 (64)</td><td style="text-align:center">0.87 (64)</td><td style="text-align:center">0.87 (64)</td></tr><tr><td>First-order</td><td style="text-align:center">0.91 (78)</td><td style="text-align:center">0.91 (78)</td><td style="text-align:center">0.90 (78)</td><td style="text-align:center">0.95 (94)</td><td style="text-align:center">0.96 (94)</td></tr><tr><td>GLCM</td><td style="text-align:center">0.91 (83)</td><td style="text-align:center">0.90 (83)</td><td style="text-align:center">0.90 (88)</td><td style="text-align:center">0.94 (96)</td><td style="text-align:center">0.93 (92)</td></tr><tr><td>GLDM</td><td style="text-align:center">0.93 (86)</td><td style="text-align:center">0.93 (79)</td><td style="text-align:center">0.93 (79)</td><td style="text-align:center">0.93 (86)</td><td style="text-align:center">0.93 (71)</td></tr><tr><td>GLRLM</td><td style="text-align:center">0.96 (81)</td><td style="text-align:center">0.96 (88)</td><td style="text-align:center">0.96 (88)</td><td style="text-align:center">0.98 (100)</td><td style="text-align:center">0.96 (100)</td></tr><tr><td>GLSZM</td><td style="text-align:center">0.91 (69)</td><td style="text-align:center">0.87 (62)</td><td style="text-align:center">0.87 (62)</td><td style="text-align:center">0.93 (88)</td><td style="text-align:center">0.88 (62)</td></tr><tr><td>NGTDM</td><td style="text-align:center">0.81 (60)</td><td style="text-align:center">0.85 (40)</td><td style="text-align:center">0.90 (60)</td><td style="text-align:center">0.96 (80)</td><td style="text-align:center">0.85 (40)</td></tr></tbody> </table> </div>
+<p><span id="_Reftagr"></span><strong>Table S1.</strong> Reader agreement
+by feature family and MRI source in the 127 independent lesions: mean
+ICC(2,1) and, in parentheses, the percentage of features whose lower 95%
+confidence bound is at least 0.75.</p>
+<p><strong>Abbreviations and notes:</strong> ICC, intraclass correlation coefficient;
+GLCM, gray-level co-occurrence matrix; GLDM, gray-level dependence
+matrix; GLRLM, gray-level run-length matrix; GLSZM, gray-level size-zone
+matrix; NGTDM, neighboring gray-tone difference matrix; Pre,
+pre-contrast T1; Post1 and Post2, post-contrast phases; ADC, apparent
+diffusion coefficient. Shape features are computed from the mask and are
+identical across sources.</p>
+<div class="wide"> <figure class="study-figure"> <div class="figure-media"> <img src="/breast-mri-radiomics-reader-agreement/images/feature-icc-distribution.png" alt="Boxplots show ICC estimates and lower bootstrap confidence bounds by MRI source, with a dashed threshold at 0.75." loading="lazy"/> </div> <figcaption> <span id="_Refficcdist"><strong>Figure S1.</strong> Feature-level reader agreement for 107 features per MRI source. The left panel shows ICC point estimates. The right panel shows lower patient-level bootstrap 95% confidence bounds. The dashed line marks ICC 0.75. Values below −0.2 are plotted at −0.2.</span> </figcaption> </figure> </div>
+<h2 id="feature-selection-strategies">Feature-selection strategies</h2>
+<p>Supplementary <a href="#_Reftetauc">Table S2</a> reports the AUC on the second
+reader’s masks for the extra-trees classifier, and Supplementary <a href="#_Reftcontr">Table
+S3</a> lists all 64 contrasts between each strategy and the
+Mask 1-only baseline.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" role="region" aria-label="Scrollable study table" tabindex="0"> <table> <thead><tr><th><strong>Source / combination</strong></th><th style="text-align:center"><strong>Mask 1 only</strong></th><th style="text-align:center"><strong>ICC ≥ 0.50</strong></th><th style="text-align:center"><strong>ICC ≥ 0.75</strong></th><th style="text-align:center"><strong>ICC ≥ 0.90</strong></th><th style="text-align:center"><strong>ICC-weighted</strong></th></tr></thead><tbody><tr><td>Pre</td><td style="text-align:center">0.477</td><td style="text-align:center">0.463</td><td style="text-align:center">0.407</td><td style="text-align:center">0.397</td><td style="text-align:center">0.473</td></tr><tr><td>Post1</td><td style="text-align:center">0.612</td><td style="text-align:center">0.612</td><td style="text-align:center">0.626</td><td style="text-align:center">0.622</td><td style="text-align:center">0.625</td></tr><tr><td>Post2</td><td style="text-align:center">0.645</td><td style="text-align:center">0.643</td><td style="text-align:center">0.649</td><td style="text-align:center">0.660</td><td style="text-align:center">0.652</td></tr><tr><td>T2</td><td style="text-align:center">0.593</td><td style="text-align:center">0.599</td><td style="text-align:center">0.623</td><td style="text-align:center">0.629</td><td style="text-align:center">0.587</td></tr><tr><td>ADC</td><td style="text-align:center">0.590</td><td style="text-align:center">0.594</td><td style="text-align:center">0.586</td><td style="text-align:center">0.542</td><td style="text-align:center">0.591</td></tr><tr><td>ADC+Post1+Pre</td><td style="text-align:center">0.602</td><td style="text-align:center">0.602</td><td style="text-align:center">0.614</td><td style="text-align:center">0.613</td><td style="text-align:center">0.621</td></tr><tr><td>DCE (3 phases)</td><td style="text-align:center">0.632</td><td style="text-align:center">0.627</td><td style="text-align:center">0.639</td><td style="text-align:center">0.636</td><td style="text-align:center">0.621</td></tr><tr><td>All five</td><td style="text-align:center">0.632</td><td style="text-align:center">0.630</td><td style="text-align:center">0.645</td><td style="text-align:center">0.638</td><td style="text-align:center">0.630</td></tr></tbody> </table> </div>
+<p><span id="_Reftetauc"></span><strong>Table S2.</strong> AUC on the
+second reader’s masks for extra-trees models trained on the first
+reader’s masks, by MRI source and strategy (out-of-fold predictions,
+three repeats, 125 labeled independent lesions).</p>
+<p><strong>Abbreviations and notes:</strong> AUC, area under the ROC curve; ICC,
+intraclass correlation coefficient; DCE, dynamic contrast-enhanced.
+Chance 95th percentile: 0.67 (all five sources) and 0.66
+(ADC+Post1+Pre).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" role="region" aria-label="Scrollable study table" tabindex="0"> <table> <thead><tr><th><strong>Source / combination</strong></th><th><strong>Strategy</strong></th><th style="text-align:center"><strong>Logistic regression</strong></th><th style="text-align:center"><strong>Extra trees</strong></th></tr></thead><tbody><tr><td>Pre</td><td>ICC ≥ 0.50</td><td style="text-align:center">-0.003 (-0.038, +0.033)</td><td style="text-align:center">-0.015 (-0.036, +0.008)</td></tr><tr><td>Pre</td><td>ICC ≥ 0.75</td><td style="text-align:center">-0.004 (-0.102, +0.106)</td><td style="text-align:center">-0.074 (-0.154, +0.008)</td></tr><tr><td>Pre</td><td>ICC ≥ 0.90</td><td style="text-align:center">-0.045 (-0.138, +0.050)</td><td style="text-align:center">-0.079 (-0.161, +0.002)</td></tr><tr><td>Pre</td><td>ICC-weighted</td><td style="text-align:center">+0.012 (-0.003, +0.028)</td><td style="text-align:center">-0.004 (-0.025, +0.015)</td></tr><tr><td>Post1</td><td>ICC ≥ 0.50</td><td style="text-align:center">-0.003 (-0.052, +0.057)</td><td style="text-align:center">-0.000 (-0.018, +0.020)</td></tr><tr><td>Post1</td><td>ICC ≥ 0.75</td><td style="text-align:center">+0.003 (-0.121, +0.127)</td><td style="text-align:center">+0.010 (-0.029, +0.052)</td></tr><tr><td>Post1</td><td>ICC ≥ 0.90</td><td style="text-align:center">+0.006 (-0.099, +0.126)</td><td style="text-align:center">+0.008 (-0.027, +0.045)</td></tr><tr><td>Post1</td><td>ICC-weighted</td><td style="text-align:center">-0.000 (-0.108, +0.105)</td><td style="text-align:center">+0.011 (-0.026, +0.048)</td></tr><tr><td>Post2</td><td>ICC ≥ 0.50</td><td style="text-align:center">+0.008 (-0.038, +0.063)</td><td style="text-align:center">-0.002 (-0.015, +0.010)</td></tr><tr><td>Post2</td><td>ICC ≥ 0.75</td><td style="text-align:center">+0.014 (-0.100, +0.129)</td><td style="text-align:center">+0.002 (-0.038, +0.036)</td></tr><tr><td>Post2</td><td>ICC ≥ 0.90</td><td style="text-align:center">+0.008 (-0.106, +0.118)</td><td style="text-align:center">+0.012 (-0.024, +0.046)</td></tr><tr><td>Post2</td><td>ICC-weighted</td><td style="text-align:center">+0.017 (-0.100, +0.124)</td><td style="text-align:center">+0.006 (-0.035, +0.044)</td></tr><tr><td>T2</td><td>ICC ≥ 0.50</td><td style="text-align:center">+0.009 (-0.028, +0.054)</td><td style="text-align:center">+0.005 (-0.014, +0.030)</td></tr><tr><td>T2</td><td>ICC ≥ 0.75</td><td style="text-align:center">+0.032 (-0.079, +0.139)</td><td style="text-align:center">+0.025 (-0.049, +0.114)</td></tr><tr><td>T2</td><td>ICC ≥ 0.90</td><td style="text-align:center">+0.059 (-0.060, +0.182)</td><td style="text-align:center">+0.033 (-0.061, +0.131)</td></tr><tr><td>T2</td><td>ICC-weighted</td><td style="text-align:center">+0.012 (-0.019, +0.043)</td><td style="text-align:center">-0.004 (-0.046, +0.033)</td></tr><tr><td>ADC</td><td>ICC ≥ 0.50</td><td style="text-align:center">+0.006 (-0.020, +0.037)</td><td style="text-align:center">+0.002 (-0.019, +0.020)</td></tr><tr><td>ADC</td><td>ICC ≥ 0.75</td><td style="text-align:center">+0.019 (-0.069, +0.107)</td><td style="text-align:center">-0.006 (-0.068, +0.058)</td></tr><tr><td>ADC</td><td>ICC ≥ 0.90</td><td style="text-align:center">-0.017 (-0.129, +0.089)</td><td style="text-align:center">-0.049 (-0.149, +0.040)</td></tr><tr><td>ADC</td><td>ICC-weighted</td><td style="text-align:center">+0.004 (-0.018, +0.026)</td><td style="text-align:center">+0.001 (-0.015, +0.017)</td></tr><tr><td>ADC+Post1+Pre</td><td>ICC ≥ 0.50</td><td style="text-align:center">-0.004 (-0.048, +0.043)</td><td style="text-align:center">-0.000 (-0.020, +0.023)</td></tr><tr><td>ADC+Post1+Pre</td><td>ICC ≥ 0.75</td><td style="text-align:center">+0.025 (-0.080, +0.132)</td><td style="text-align:center">+0.010 (-0.023, +0.047)</td></tr><tr><td>ADC+Post1+Pre</td><td>ICC ≥ 0.90</td><td style="text-align:center">-0.000 (-0.124, +0.113)</td><td style="text-align:center">+0.009 (-0.031, +0.051)</td></tr><tr><td>ADC+Post1+Pre</td><td>ICC-weighted</td><td style="text-align:center">+0.007 (-0.106, +0.110)</td><td style="text-align:center">+0.016 (-0.023, +0.056)</td></tr><tr><td>DCE (3 phases)</td><td>ICC ≥ 0.50</td><td style="text-align:center">-0.007 (-0.051, +0.045)</td><td style="text-align:center">-0.005 (-0.018, +0.009)</td></tr><tr><td>DCE (3 phases)</td><td>ICC ≥ 0.75</td><td style="text-align:center">-0.009 (-0.109, +0.087)</td><td style="text-align:center">+0.006 (-0.016, +0.027)</td></tr><tr><td>DCE (3 phases)</td><td>ICC ≥ 0.90</td><td style="text-align:center">-0.001 (-0.097, +0.095)</td><td style="text-align:center">+0.002 (-0.022, +0.025)</td></tr><tr><td>DCE (3 phases)</td><td>ICC-weighted</td><td style="text-align:center">-0.015 (-0.119, +0.092)</td><td style="text-align:center">-0.013 (-0.043, +0.011)</td></tr><tr><td>All five</td><td>ICC ≥ 0.50</td><td style="text-align:center">+0.005 (-0.030, +0.050)</td><td style="text-align:center">-0.002 (-0.017, +0.013)</td></tr><tr><td>All five</td><td>ICC ≥ 0.75</td><td style="text-align:center">+0.020 (-0.072, +0.116)</td><td style="text-align:center">+0.011 (-0.014, +0.034)</td></tr><tr><td>All five</td><td>ICC ≥ 0.90</td><td style="text-align:center">+0.005 (-0.076, +0.086)</td><td style="text-align:center">+0.004 (-0.021, +0.026)</td></tr><tr><td>All five</td><td>ICC-weighted</td><td style="text-align:center">+0.010 (-0.093, +0.109)</td><td style="text-align:center">-0.003 (-0.026, +0.020)</td></tr></tbody> </table> </div>
+<p><span id="_Reftcontr"></span><strong>Table S3.</strong> Difference in
+AUC on the second reader’s masks between each strategy and the Mask
+1-only baseline for every source and combination, with 95%
+patient-cluster bootstrap intervals (logistic regression and extra
+trees).</p>
+<p><strong>Abbreviations and notes:</strong> AUC, area under the ROC curve; ICC,
+intraclass correlation coefficient; DCE, dynamic contrast-enhanced.
+Positive differences favor the strategy. None of the 64 intervals
+excludes zero. The primary comparison was the ICC-weighted strategy for
+all five sources with logistic regression.</p>
+<p>Supplementary <a href="#_Reftagjac">Table S4</a> gives, for logistic regression,
+the agreement between the predictions obtained from the two readers’
+masks and the overlap of the selected features when the readers’ roles
+in training were swapped.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" role="region" aria-label="Scrollable study table" tabindex="0"> <table> <thead><tr><th><strong>Source / combination</strong></th><th style="text-align:center"><strong>Mask 1 only</strong></th><th style="text-align:center"><strong>ICC ≥ 0.50</strong></th><th style="text-align:center"><strong>ICC ≥ 0.75</strong></th><th style="text-align:center"><strong>ICC ≥ 0.90</strong></th><th style="text-align:center"><strong>ICC-weighted</strong></th></tr></thead><tbody><tr><td>Pre</td><td style="text-align:center">0.66 / 0.28</td><td style="text-align:center">0.67 / 0.28</td><td style="text-align:center">0.83 / 0.24</td><td style="text-align:center">0.91 / 0.27</td><td style="text-align:center">0.63 / 0.27</td></tr><tr><td>Post1</td><td style="text-align:center">0.64 / 0.26</td><td style="text-align:center">0.65 / 0.26</td><td style="text-align:center">0.90 / 0.32</td><td style="text-align:center">0.90 / 0.35</td><td style="text-align:center">0.85 / 0.36</td></tr><tr><td>Post2</td><td style="text-align:center">0.73 / 0.31</td><td style="text-align:center">0.77 / 0.32</td><td style="text-align:center">0.93 / 0.39</td><td style="text-align:center">0.92 / 0.39</td><td style="text-align:center">0.93 / 0.34</td></tr><tr><td>T2</td><td style="text-align:center">0.67 / 0.35</td><td style="text-align:center">0.69 / 0.36</td><td style="text-align:center">0.82 / 0.43</td><td style="text-align:center">0.84 / 0.52</td><td style="text-align:center">0.65 / 0.39</td></tr><tr><td>ADC</td><td style="text-align:center">0.75 / 0.45</td><td style="text-align:center">0.79 / 0.46</td><td style="text-align:center">0.91 / 0.44</td><td style="text-align:center">0.88 / 0.40</td><td style="text-align:center">0.75 / 0.44</td></tr><tr><td>ADC+Post1+Pre</td><td style="text-align:center">0.67 / 0.23</td><td style="text-align:center">0.69 / 0.24</td><td style="text-align:center">0.90 / 0.30</td><td style="text-align:center">0.90 / 0.33</td><td style="text-align:center">0.90 / 0.34</td></tr><tr><td>DCE (3 phases)</td><td style="text-align:center">0.78 / 0.20</td><td style="text-align:center">0.80 / 0.19</td><td style="text-align:center">0.94 / 0.22</td><td style="text-align:center">0.94 / 0.22</td><td style="text-align:center">0.95 / 0.21</td></tr><tr><td>All five</td><td style="text-align:center">0.79 / 0.20</td><td style="text-align:center">0.80 / 0.21</td><td style="text-align:center">0.94 / 0.22</td><td style="text-align:center">0.93 / 0.20</td><td style="text-align:center">0.93 / 0.21</td></tr></tbody> </table> </div>
+<p><span id="_Reftagjac"></span><strong>Table S4.</strong> Reader
+independence by MRI source and strategy for logistic regression:
+Spearman correlation between predictions from the first and second
+reader’s masks, followed by the Jaccard overlap of the selected features
+after swapping the readers’ roles.</p>
+<p><strong>Abbreviations and notes:</strong> Each cell shows Spearman correlation /
+Jaccard index. ICC, intraclass correlation coefficient; DCE, dynamic
+contrast-enhanced.</p>
+<h2 id="reproducible-feature-clusters">Reproducible feature clusters</h2>
+<p>Supplementary <a href="#_Reftclauc">Table S5</a> gives the AUC on the second
+reader’s masks for every source and cluster variant, and Supplementary
+<a href="#_Reftclicc">Table S6</a> gives the mean ICC of the model inputs on
+held-out lesions and the agreement of predictions between the readers’
+masks.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" role="region" aria-label="Scrollable study table" tabindex="0"> <table> <thead><tr><th><strong>Source / combination</strong></th><th style="text-align:center"><strong>Mask 1 only</strong></th><th style="text-align:center"><strong>Feature ICC ≥ 0.75</strong></th><th style="text-align:center"><strong>Feature ICC ≥ 0.90</strong></th><th style="text-align:center"><strong>Clusters, no filter</strong></th><th style="text-align:center"><strong>Mean, ICC ≥ 0.75</strong></th><th style="text-align:center"><strong>Mean, ICC ≥ 0.90</strong></th><th style="text-align:center"><strong>Best, ICC ≥ 0.75</strong></th><th style="text-align:center"><strong>Best, ICC ≥ 0.90</strong></th></tr></thead><tbody><tr><td>Pre</td><td style="text-align:center">0.50 / 0.48</td><td style="text-align:center">0.50 / 0.41</td><td style="text-align:center">0.46 / 0.40</td><td style="text-align:center">0.49 / 0.48</td><td style="text-align:center">0.56 / 0.46</td><td style="text-align:center">0.50 / 0.41</td><td style="text-align:center">0.51 / 0.49</td><td style="text-align:center">0.43 / 0.47</td></tr><tr><td>Post1</td><td style="text-align:center">0.59 / 0.61</td><td style="text-align:center">0.60 / 0.63</td><td style="text-align:center">0.60 / 0.62</td><td style="text-align:center">0.56 / 0.62</td><td style="text-align:center">0.63 / 0.61</td><td style="text-align:center">0.63 / 0.62</td><td style="text-align:center">0.53 / 0.58</td><td style="text-align:center">0.60 / 0.62</td></tr><tr><td>Post2</td><td style="text-align:center">0.60 / 0.65</td><td style="text-align:center">0.62 / 0.65</td><td style="text-align:center">0.61 / 0.66</td><td style="text-align:center">0.57 / 0.67</td><td style="text-align:center">0.62 / 0.63</td><td style="text-align:center">0.63 / 0.65</td><td style="text-align:center">0.56 / 0.59</td><td style="text-align:center">0.59 / 0.66</td></tr><tr><td>T2</td><td style="text-align:center">0.60 / 0.59</td><td style="text-align:center">0.64 / 0.62</td><td style="text-align:center">0.67 / 0.63</td><td style="text-align:center">0.53 / 0.58</td><td style="text-align:center">0.52 / 0.61</td><td style="text-align:center">0.56 / 0.62</td><td style="text-align:center">0.55 / 0.62</td><td style="text-align:center">0.54 / 0.63</td></tr><tr><td>ADC</td><td style="text-align:center">0.64 / 0.59</td><td style="text-align:center">0.66 / 0.59</td><td style="text-align:center">0.63 / 0.54</td><td style="text-align:center">0.61 / 0.63</td><td style="text-align:center">0.63 / 0.62</td><td style="text-align:center">0.59 / 0.56</td><td style="text-align:center">0.61 / 0.58</td><td style="text-align:center">0.58 / 0.55</td></tr><tr><td>ADC+Post1+Pre</td><td style="text-align:center">0.59 / 0.60</td><td style="text-align:center">0.62 / 0.61</td><td style="text-align:center">0.59 / 0.61</td><td style="text-align:center">0.63 / 0.62</td><td style="text-align:center">0.69 / 0.60</td><td style="text-align:center">0.72 / 0.59</td><td style="text-align:center">0.61 / 0.58</td><td style="text-align:center">0.68 / 0.58</td></tr><tr><td>DCE (3 phases)</td><td style="text-align:center">0.60 / 0.63</td><td style="text-align:center">0.59 / 0.64</td><td style="text-align:center">0.60 / 0.64</td><td style="text-align:center">0.58 / 0.63</td><td style="text-align:center">0.69 / 0.62</td><td style="text-align:center">0.71 / 0.66</td><td style="text-align:center">0.59 / 0.61</td><td style="text-align:center">0.65 / 0.67</td></tr><tr><td>All five</td><td style="text-align:center">0.59 / 0.63</td><td style="text-align:center">0.61 / 0.64</td><td style="text-align:center">0.60 / 0.64</td><td style="text-align:center">0.57 / 0.60</td><td style="text-align:center">0.57 / 0.59</td><td style="text-align:center">0.64 / 0.61</td><td style="text-align:center">0.50 / 0.52</td><td style="text-align:center">0.51 / 0.56</td></tr></tbody> </table> </div>
+<p><span id="_Reftclauc"></span><strong>Table S5.</strong> AUC on the
+second reader’s masks by source and feature strategy, including clusters
+of reproducible features (logistic regression / extra trees; independent
+lesions, patient-grouped cross-validation).</p>
+<p><strong>Abbreviations and notes:</strong> AUC, area under the ROC curve; ICC,
+intraclass correlation coefficient; DCE, dynamic contrast-enhanced.
+Mean, sign-aligned mean of the z-scored members of each cluster; best,
+member with the highest training-fold ICC; clusters without filter were
+built from all features. Each cell shows logistic regression / extra
+trees.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" role="region" aria-label="Scrollable study table" tabindex="0"> <table> <thead><tr><th><strong>Source / combination</strong></th><th style="text-align:center"><strong>Mask 1 only</strong></th><th style="text-align:center"><strong>Feature ICC ≥ 0.75</strong></th><th style="text-align:center"><strong>Feature ICC ≥ 0.90</strong></th><th style="text-align:center"><strong>Clusters, no filter</strong></th><th style="text-align:center"><strong>Mean, ICC ≥ 0.75</strong></th><th style="text-align:center"><strong>Mean, ICC ≥ 0.90</strong></th><th style="text-align:center"><strong>Best, ICC ≥ 0.75</strong></th><th style="text-align:center"><strong>Best, ICC ≥ 0.90</strong></th></tr></thead><tbody><tr><td>Pre</td><td style="text-align:center">0.80 / 0.66</td><td style="text-align:center">0.87 / 0.83</td><td style="text-align:center">0.91 / 0.91</td><td style="text-align:center">0.74 / 0.55</td><td style="text-align:center">0.85 / 0.82</td><td style="text-align:center">0.95 / 0.92</td><td style="text-align:center">0.82 / 0.82</td><td style="text-align:center">0.90 / 0.97</td></tr><tr><td>Post1</td><td style="text-align:center">0.83 / 0.64</td><td style="text-align:center">0.89 / 0.90</td><td style="text-align:center">0.90 / 0.90</td><td style="text-align:center">0.73 / 0.63</td><td style="text-align:center">0.89 / 0.98</td><td style="text-align:center">0.95 / 0.98</td><td style="text-align:center">0.85 / 0.85</td><td style="text-align:center">0.89 / 0.95</td></tr><tr><td>Post2</td><td style="text-align:center">0.83 / 0.73</td><td style="text-align:center">0.88 / 0.93</td><td style="text-align:center">0.90 / 0.92</td><td style="text-align:center">0.74 / 0.66</td><td style="text-align:center">0.91 / 0.98</td><td style="text-align:center">0.92 / 0.98</td><td style="text-align:center">0.89 / 0.89</td><td style="text-align:center">0.89 / 0.96</td></tr><tr><td>T2</td><td style="text-align:center">0.83 / 0.67</td><td style="text-align:center">0.88 / 0.82</td><td style="text-align:center">0.91 / 0.84</td><td style="text-align:center">0.80 / 0.54</td><td style="text-align:center">0.88 / 0.82</td><td style="text-align:center">0.92 / 0.83</td><td style="text-align:center">0.87 / 0.84</td><td style="text-align:center">0.89 / 0.84</td></tr><tr><td>ADC</td><td style="text-align:center">0.83 / 0.75</td><td style="text-align:center">0.89 / 0.91</td><td style="text-align:center">0.91 / 0.88</td><td style="text-align:center">0.82 / 0.62</td><td style="text-align:center">0.92 / 0.85</td><td style="text-align:center">0.94 / 0.80</td><td style="text-align:center">0.91 / 0.80</td><td style="text-align:center">0.94 / 0.81</td></tr><tr><td>ADC+Post1+Pre</td><td style="text-align:center">0.84 / 0.67</td><td style="text-align:center">0.89 / 0.90</td><td style="text-align:center">0.90 / 0.90</td><td style="text-align:center">0.82 / 0.75</td><td style="text-align:center">0.88 / 0.93</td><td style="text-align:center">0.94 / 0.93</td><td style="text-align:center">0.84 / 0.90</td><td style="text-align:center">0.91 / 0.92</td></tr><tr><td>DCE (3 phases)</td><td style="text-align:center">0.86 / 0.78</td><td style="text-align:center">0.89 / 0.94</td><td style="text-align:center">0.90 / 0.94</td><td style="text-align:center">0.75 / 0.67</td><td style="text-align:center">0.86 / 0.97</td><td style="text-align:center">0.94 / 0.98</td><td style="text-align:center">0.82 / 0.89</td><td style="text-align:center">0.88 / 0.95</td></tr><tr><td>All five</td><td style="text-align:center">0.86 / 0.79</td><td style="text-align:center">0.90 / 0.94</td><td style="text-align:center">0.91 / 0.93</td><td style="text-align:center">0.80 / 0.71</td><td style="text-align:center">0.88 / 0.93</td><td style="text-align:center">0.92 / 0.92</td><td style="text-align:center">0.85 / 0.88</td><td style="text-align:center">0.89 / 0.92</td></tr></tbody> </table> </div>
+<p><span id="_Reftclicc"></span><strong>Table S6.</strong> Reader
+independence of the model inputs by source and feature strategy
+(logistic regression): mean ICC of the ten model inputs between the two
+readers on held-out lesions, followed by the Spearman correlation
+between predictions from the two readers’ masks.</p>
+<p><strong>Abbreviations and notes:</strong> ICC, intraclass correlation coefficient;
+DCE, dynamic contrast-enhanced. Each cell shows mean input ICC /
+prediction agreement. Mean and best are the cluster-score variants
+defined in the main text.</p>
+<h2 id="pre-specification">Pre-specification</h2>
+<p>Supplementary <a href="#_Reftprereg">Table S7</a> summarizes the pre-specification
+of the primary comparisons and its dated amendments; each entry was
+written before the corresponding results were inspected.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" role="region" aria-label="Scrollable study table" tabindex="0"> <table> <thead><tr><th><strong>Date</strong></th><th><strong>Content</strong></th></tr></thead><tbody><tr><td>2026-11-27</td><td>Question, primary endpoint (ICC-weighted score versus Mask 1 only, all five sources, logistic regression, AUC on the second reader’s masks with a patient-cluster bootstrap interval), secondary endpoints, new ICC-weighted method, rules for reporting null results.</td></tr><tr><td>2026-11-27</td><td>Amendment 1: cohort restricted to lesions with a non-identical second-reader mask and overlap between readers; labels from the BI-RADS category of the breast.</td></tr><tr><td>2026-11-28</td><td>Amendment 2: reproducible feature clusters as model input; primary comparison for clusters (mean clusters at ICC ≥ 0.75 versus Mask 1 only, all five sources, logistic regression).</td></tr><tr><td>2026-12-01</td><td>Amendment 3: analysis set defined as the 127 independent lesions; both primary comparisons run once on this set.</td></tr></tbody> </table> </div>
+<p><span id="_Reftprereg"></span><strong>Table S7.</strong>
+Pre-specification of the analyses and dated amendments (recorded in a
+specification file in the code repository).</p>
+<p><strong>Abbreviations and notes:</strong> BI-RADS, Breast Imaging Reporting and Data
+System; ICC, intraclass correlation coefficient; AUC, area under the ROC
+curve. All amendments preceded the analysis of the data they concern.</p> </article>  </main> </body></html>
