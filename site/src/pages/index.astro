@@ -1,0 +1,40 @@
+---
+import Layout from "../components/Layout.astro";
+import Header from "../components/Header.astro";
+import Table from "../components/Table.astro";
+import { Content, frontmatter } from "../paper.mdx";
+
+const { title, subtitle } = frontmatter;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<Layout title={title + ": " + subtitle}>
+  <Header title={title} subtitle={subtitle} supplement={base + "supplement/"} />
+
+  <figure class="shell teaser">
+    <img
+      src={base + "images/reader-workstation.webp"}
+      width="1600"
+      height="900"
+      alt="Illustration of two radiologists reviewing breast MRI scans on diagnostic monitors"
+      fetchpriority="high"
+    />
+    <figcaption>AI-generated illustration of a radiology review setting using synthetic monitor imagery.</figcaption>
+  </figure>
+
+  <dl class="shell study-stats" aria-label="Study at a glance">
+    <div><dt>Patients</dt><dd>48</dd></div>
+    <div><dt>Independent lesions</dt><dd>127</dd></div>
+    <div><dt>MRI sources</dt><dd>5</dd></div>
+    <div><dt>Median Dice overlap</dt><dd>0.77</dd></div>
+  </dl>
+
+  <article class="prose">
+    <Content components={{ table: Table }} />
+    <section class="next-section">
+      <h2>Supplementary material</h2>
+      <p>Browse the feature-level ICC distributions, all 64 feature-selection contrasts, the reproducible-cluster analyses, and the dated analysis pre-specification.</p>
+      <a class="button secondary" href={base + "supplement/"}>Open the supplement <span aria-hidden="true">↗</span></a>
+    </section>
+  </article>
+</Layout>

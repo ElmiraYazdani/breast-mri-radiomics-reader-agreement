@@ -1,0 +1,71 @@
+---
+title: Segmentation-independent radiomic feature selection on multiparametric breast MRI
+subtitle: Reader agreement by sequence and cross-reader generalization in a two-radiologist study
+---
+import Figure from "./components/Figure.astro";
+import Wide from "./components/Wide.astro";
+
+export const images = import.meta.env.BASE_URL.replace(/\/?$/, "/") + "images/";
+
+## Abstract
+
+Radiomic measurements depend on how a lesion is outlined. In this retrospective study, we measured how closely radiomic features agreed across two readers and tested whether filtering by agreement could make models less dependent on which reader drew the mask.
+
+Two radiologists provided lesion masks for five breast MRI sources. The agreement analysis included 127 independently outlined lesions from 48 patients. The 125 lesions with BI-RADS labels were used to evaluate models by patient-grouped cross-validation, with all feature selection performed within the training folds.
+
+Mean inter-reader intraclass correlation coefficient (ICC) ranged from 0.91 to 0.94 across MRI sources. Agreement-based filtering increased the correlation between predictions obtained from the two readers’ masks. The primary comparison showed no evidence of improved AUC, and the selected feature sets still differed substantially between readers.
+
+## Methods
+
+We analyzed pre-contrast T1 and two post-contrast phases from dynamic contrast-enhanced MRI, T2-weighted imaging, and apparent diffusion coefficient (ADC) maps. One lesion had no second mask, two had voxel-identical masks, and one pair had no overlap. We excluded these four lesions before estimating reader agreement.
+
+We extracted 107 PyRadiomics features per source using the same 64-level gray-level discretization for both readers. We estimated absolute-agreement ICC(2,1) with patient-level bootstrap confidence intervals. The cross-reader evaluation compared a Mask 1-only baseline with ICC thresholds of 0.50, 0.75, and 0.90, an ICC-weighted score, and reproducible feature clusters. Models trained on the first reader’s masks were evaluated on the second reader’s masks for held-out patients.
+
+## Results
+
+### Agreement across MRI sources
+
+T2 had the highest mean ICC (0.938), followed by ADC (0.920). Across the five sources, 74.8% to 88.8% of features had a lower 95% confidence bound of at least 0.75. Systematic reader shifts accounted for 0.2% to 0.5% of the variance, while the reader-by-lesion residual accounted for 5.5% to 8.4%.
+
+| MRI source | Mean ICC | Features with lower 95% bound ≥ 0.75 |
+| :-- | --: | --: |
+| Pre-contrast T1 | 0.911 | 76.6% |
+| Post-contrast phase 1 | 0.905 | 74.8% |
+| Post-contrast phase 2 | 0.906 | 76.6% |
+| T2-weighted | 0.938 | 88.8% |
+| ADC | 0.920 | 80.4% |
+
+<Wide>
+  <Figure>
+    <img slot="figure" src={images + "reader-agreement.png"} alt="Two heatmaps of feature-family reader agreement across five MRI sources. Run-length features show consistently high agreement. Shape agreement is identical across sources." loading="lazy" />
+    <span slot="caption"><strong>Figure 3.</strong> Mean ICC by feature family and MRI source (left) and percentage of features with a lower 95% confidence bound of at least 0.75 (right).</span>
+  </Figure>
+</Wide>
+
+### Cross-reader prediction and feature selection
+
+The pre-specified comparison used logistic regression on all five sources. ICC weighting changed AUC by +0.010 compared with the Mask 1-only baseline (95% CI −0.093 to +0.109). The corresponding comparison for reproducible clusters also included zero (−0.018, 95% CI −0.135 to +0.095). None of the 64 feature-selection contrasts excluded zero.
+
+<Wide>
+  <Figure>
+    <img slot="figure" src={images + "cross-reader-auc.png"} alt="Two heatmaps show AUC on the second reader’s masks across MRI source sets and feature-selection strategies for logistic regression and extra trees." loading="lazy" />
+    <span slot="caption"><strong>Figure 5.</strong> Cross-validated AUC on the second reader’s masks for logistic regression and extra trees.</span>
+  </Figure>
+</Wide>
+
+Filtering features at ICC 0.75–0.90 increased agreement between the predictions from the two readers’ masks across all eight source sets (mean Spearman correlation from 0.71 to 0.90). The selected feature sets showed Jaccard overlap of 0.19–0.52 when the readers’ roles were swapped.
+
+<Wide>
+  <Figure>
+    <img slot="figure" src={images + "prediction-agreement.png"} alt="Two heatmaps compare prediction agreement and the overlap of selected features. Prediction agreement increases with ICC filtering, while feature overlap stays low." loading="lazy" />
+    <span slot="caption"><strong>Figure 6.</strong> Agreement of predictions from both masks (Spearman correlation) and overlap of features selected when training on each reader’s masks (Jaccard index).</span>
+  </Figure>
+</Wide>
+
+An exploratory two-group solution for the second post-contrast phase showed a nominal stability signal. Its association with BI-RADS did not hold under patient-level resampling.
+
+## Interpretation
+
+Filtering by reader agreement made predictions more consistent across the two readers. The study found no evidence of improved AUC or stable feature selection across readers. Reporting prediction agreement and feature overlap alongside AUC helps distinguish these outcomes.
+
+The cohort came from one center and one scanner, with two readers and no external validation. The labels were breast-level BI-RADS categories. The wide confidence intervals limit conclusions about the size of any performance difference.

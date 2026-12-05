@@ -1,0 +1,52 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  supplement: string;
+}
+
+const { title, subtitle, supplement } = Astro.props;
+
+const authors = [
+  ["Elmira Yazdani", "1*"],
+  ["Mobin Nesari", "2"],
+  ["Hengameh Nazari", "3"],
+  ["Elahe Mirzaee", "4"],
+  ["Zahra Farzanehgan", "1"],
+  ["Zahra Bagherpour", "1"],
+  ["Pedram Fadavi", "4,5"],
+  ["Saeed Hosseini Toudeshki", "6"],
+  ["Hasan Abdollahzadeh", "7"],
+  ["Mojtaba Safari", "8"],
+  ["Saeed Reza Kheradpisheh", "2*"],
+  ["Manijeh Beigi", "4,5*"],
+];
+
+const affiliations = [
+  "Department of Medical Physics, School of Medicine, Iran University of Medical Sciences, Tehran, Iran",
+  "Department of Computer and Data Sciences, Faculty of Mathematical Sciences, Shahid Beheshti University, Tehran, Iran",
+  "Department of Radiology and Nuclear Medicine, School of Medicine, Mazandaran University of Medical Sciences, Mazandaran, Iran",
+  "Department of Radiation Oncology, School of Medicine, Iran University of Medical Sciences, Tehran, Iran",
+  "Breast Health & Cancer Research Center, Iran University of Medical Sciences, Tehran, Iran",
+  "Department of Radiation Oncology, Sepid Nikan Hospital, Arina Imaging Center, Tehran, Iran",
+  "School of Medicine, Tehran University of Medical Sciences, Tehran, Iran",
+  "Department of Radiation and Cellular Oncology, The University of Chicago, Chicago, IL, USA",
+];
+---
+
+<header class="shell study-header">
+  <p class="eyebrow"><span></span> Manuscript preview</p>
+  <h1>{title}<span class="sr-only">:</span><span class="study-subtitle">{subtitle}</span></h1>
+  <ul class="authors" aria-label="Authors">
+    {authors.map(([name, affiliation]) => <li>{name}<sup>{affiliation}</sup></li>)}
+  </ul>
+  <details class="affiliations">
+    <summary>Author affiliations</summary>
+    <ol>{affiliations.map((affiliation) => <li>{affiliation}</li>)}</ol>
+    <p>* Corresponding authors</p>
+  </details>
+  <div class="study-actions">
+    <a class="button primary" href="#abstract">Read the abstract <span aria-hidden="true">↓</span></a>
+    <a class="button secondary" href={supplement}>View supplement <span aria-hidden="true">↗</span></a>
+  </div>
+</header>

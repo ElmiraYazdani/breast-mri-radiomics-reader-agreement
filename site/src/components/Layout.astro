@@ -1,0 +1,92 @@
+---
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/newsreader";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  section?: "study" | "supplement";
+}
+
+const { title, section = "study" } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const themes = [
+  { value: "system", label: "System", icon: "M4 5h16v11H4z M9 20h6 M12 16v4" },
+  { value: "light", label: "Light", icon: "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" },
+  { value: "dark", label: "Dark", icon: "M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={base + "favicon.svg"} />
+    <title>{title}</title>
+    <script is:inline>
+      const themeKey = "breast-mri-theme";
+      const root = document.documentElement;
+      try {
+        const savedTheme = localStorage.getItem(themeKey);
+        if (savedTheme === "light" || savedTheme === "dark") {
+          root.dataset.theme = savedTheme;
+        }
+      } catch {
+        // The control still works for the current page if storage is unavailable.
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const control = document.querySelector("#site-theme");
+        const selected = root.dataset.theme ?? "system";
+        control.querySelector(`input[value="${selected}"]`).checked = true;
+        control.addEventListener("change", (event) => {
+          const theme = event.target.value;
+          if (theme === "system") {
+            delete root.dataset.theme;
+          } else {
+            root.dataset.theme = theme;
+          }
+          try {
+            localStorage.setItem(themeKey, theme);
+          } catch {
+            // The theme has already been applied.
+          }
+        });
+        control.hidden = false;
+      });
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="shell masthead-inner">
+        <a class="wordmark" href={base}>Breast MRI <span>Radiomics</span></a>
+        <nav aria-label="Study navigation">
+          <a href={base} aria-current={section === "study" ? "page" : undefined}>Study</a>
+          <a href={base + "#results"}>Results</a>
+          <a href={base + "supplement/"} aria-current={section === "supplement" ? "page" : undefined}>Supplement</a>
+        </nav>
+        <fieldset id="site-theme" class="theme-control" hidden>
+          <legend class="sr-only">Theme</legend>
+          {themes.map(({ value, label, icon }) => (
+            <label title={label + " theme"}>
+              <input class="sr-only" type="radio" name="theme" value={value} aria-label={label} />
+              <span class="theme-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={icon} />
+                </svg>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>

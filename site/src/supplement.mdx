@@ -1,0 +1,217 @@
+import Figure from "./components/Figure.astro";
+import Wide from "./components/Wide.astro";
+
+export const images = import.meta.env.BASE_URL.replace(/\/?$/, "/") + "images/";
+
+All analyses use the 127 independent lesions of 48
+patients (125 with a BI-RADS label) unless stated otherwise. Features
+are the 107 PyRadiomics features per MRI source; AUC values refer to
+models trained on the first reader's masks and tested on the second
+reader's masks.
+
+## Reader agreement
+
+Supplementary [Table S1](#_Reftagr) gives the mean ICC and the share of
+features with a lower confidence bound of at least 0.75 for every
+feature family and MRI source, and Supplementary [Figure
+S1](#_Refficcdist) shows the distribution of the feature-level ICC.
+
+| **Feature family** |  **Pre**  | **Post1** | **Post2** |   **T2**   |  **ADC**   |
+|--------------------|:---------:|:---------:|:---------:|:----------:|:----------:|
+| Shape              | 0.87 (64) | 0.87 (64) | 0.87 (64) | 0.87 (64)  | 0.87 (64)  |
+| First-order        | 0.91 (78) | 0.91 (78) | 0.90 (78) | 0.95 (94)  | 0.96 (94)  |
+| GLCM               | 0.91 (83) | 0.90 (83) | 0.90 (88) | 0.94 (96)  | 0.93 (92)  |
+| GLDM               | 0.93 (86) | 0.93 (79) | 0.93 (79) | 0.93 (86)  | 0.93 (71)  |
+| GLRLM              | 0.96 (81) | 0.96 (88) | 0.96 (88) | 0.98 (100) | 0.96 (100) |
+| GLSZM              | 0.91 (69) | 0.87 (62) | 0.87 (62) | 0.93 (88)  | 0.88 (62)  |
+| NGTDM              | 0.81 (60) | 0.85 (40) | 0.90 (60) | 0.96 (80)  | 0.85 (40)  |
+
+<span id="_Reftagr"></span>**Table S1.** Reader agreement
+by feature family and MRI source in the 127 independent lesions: mean
+ICC(2,1) and, in parentheses, the percentage of features whose lower 95%
+confidence bound is at least 0.75.
+
+**Abbreviations and notes:** ICC, intraclass correlation coefficient;
+GLCM, gray-level co-occurrence matrix; GLDM, gray-level dependence
+matrix; GLRLM, gray-level run-length matrix; GLSZM, gray-level size-zone
+matrix; NGTDM, neighboring gray-tone difference matrix; Pre,
+pre-contrast T1; Post1 and Post2, post-contrast phases; ADC, apparent
+diffusion coefficient. Shape features are computed from the mask and are
+identical across sources.
+
+<Wide><Figure><img slot="figure" src={images + "feature-icc-distribution.png"} alt="Boxplots show ICC estimates and lower bootstrap confidence bounds by MRI source, with a dashed threshold at 0.75." loading="lazy" /><span slot="caption" id="_Refficcdist"><strong>Figure S1.</strong> Feature-level reader agreement for 107 features per MRI source. The left panel shows ICC point estimates. The right panel shows lower patient-level bootstrap 95% confidence bounds. The dashed line marks ICC 0.75. Values below −0.2 are plotted at −0.2.</span></Figure></Wide>
+
+## Feature-selection strategies
+
+Supplementary [Table S2](#_Reftetauc) reports the AUC on the second
+reader's masks for the extra-trees classifier, and Supplementary [Table
+S3](#_Reftcontr) lists all 64 contrasts between each strategy and the
+Mask 1-only baseline.
+
+| **Source / combination** | **Mask 1 only** | **ICC ≥ 0.50** | **ICC ≥ 0.75** | **ICC ≥ 0.90** | **ICC-weighted** |
+|----|:--:|:--:|:--:|:--:|:--:|
+| Pre | 0.477 | 0.463 | 0.407 | 0.397 | 0.473 |
+| Post1 | 0.612 | 0.612 | 0.626 | 0.622 | 0.625 |
+| Post2 | 0.645 | 0.643 | 0.649 | 0.660 | 0.652 |
+| T2 | 0.593 | 0.599 | 0.623 | 0.629 | 0.587 |
+| ADC | 0.590 | 0.594 | 0.586 | 0.542 | 0.591 |
+| ADC+Post1+Pre | 0.602 | 0.602 | 0.614 | 0.613 | 0.621 |
+| DCE (3 phases) | 0.632 | 0.627 | 0.639 | 0.636 | 0.621 |
+| All five | 0.632 | 0.630 | 0.645 | 0.638 | 0.630 |
+
+<span id="_Reftetauc"></span>**Table S2.** AUC on the
+second reader's masks for extra-trees models trained on the first
+reader's masks, by MRI source and strategy (out-of-fold predictions,
+three repeats, 125 labeled independent lesions).
+
+**Abbreviations and notes:** AUC, area under the ROC curve; ICC,
+intraclass correlation coefficient; DCE, dynamic contrast-enhanced.
+Chance 95th percentile: 0.67 (all five sources) and 0.66
+(ADC+Post1+Pre).
+
+| **Source / combination** | **Strategy** | **Logistic regression** | **Extra trees** |
+|----|----|:--:|:--:|
+| Pre | ICC ≥ 0.50 | -0.003 (-0.038, +0.033) | -0.015 (-0.036, +0.008) |
+| Pre | ICC ≥ 0.75 | -0.004 (-0.102, +0.106) | -0.074 (-0.154, +0.008) |
+| Pre | ICC ≥ 0.90 | -0.045 (-0.138, +0.050) | -0.079 (-0.161, +0.002) |
+| Pre | ICC-weighted | +0.012 (-0.003, +0.028) | -0.004 (-0.025, +0.015) |
+| Post1 | ICC ≥ 0.50 | -0.003 (-0.052, +0.057) | -0.000 (-0.018, +0.020) |
+| Post1 | ICC ≥ 0.75 | +0.003 (-0.121, +0.127) | +0.010 (-0.029, +0.052) |
+| Post1 | ICC ≥ 0.90 | +0.006 (-0.099, +0.126) | +0.008 (-0.027, +0.045) |
+| Post1 | ICC-weighted | -0.000 (-0.108, +0.105) | +0.011 (-0.026, +0.048) |
+| Post2 | ICC ≥ 0.50 | +0.008 (-0.038, +0.063) | -0.002 (-0.015, +0.010) |
+| Post2 | ICC ≥ 0.75 | +0.014 (-0.100, +0.129) | +0.002 (-0.038, +0.036) |
+| Post2 | ICC ≥ 0.90 | +0.008 (-0.106, +0.118) | +0.012 (-0.024, +0.046) |
+| Post2 | ICC-weighted | +0.017 (-0.100, +0.124) | +0.006 (-0.035, +0.044) |
+| T2 | ICC ≥ 0.50 | +0.009 (-0.028, +0.054) | +0.005 (-0.014, +0.030) |
+| T2 | ICC ≥ 0.75 | +0.032 (-0.079, +0.139) | +0.025 (-0.049, +0.114) |
+| T2 | ICC ≥ 0.90 | +0.059 (-0.060, +0.182) | +0.033 (-0.061, +0.131) |
+| T2 | ICC-weighted | +0.012 (-0.019, +0.043) | -0.004 (-0.046, +0.033) |
+| ADC | ICC ≥ 0.50 | +0.006 (-0.020, +0.037) | +0.002 (-0.019, +0.020) |
+| ADC | ICC ≥ 0.75 | +0.019 (-0.069, +0.107) | -0.006 (-0.068, +0.058) |
+| ADC | ICC ≥ 0.90 | -0.017 (-0.129, +0.089) | -0.049 (-0.149, +0.040) |
+| ADC | ICC-weighted | +0.004 (-0.018, +0.026) | +0.001 (-0.015, +0.017) |
+| ADC+Post1+Pre | ICC ≥ 0.50 | -0.004 (-0.048, +0.043) | -0.000 (-0.020, +0.023) |
+| ADC+Post1+Pre | ICC ≥ 0.75 | +0.025 (-0.080, +0.132) | +0.010 (-0.023, +0.047) |
+| ADC+Post1+Pre | ICC ≥ 0.90 | -0.000 (-0.124, +0.113) | +0.009 (-0.031, +0.051) |
+| ADC+Post1+Pre | ICC-weighted | +0.007 (-0.106, +0.110) | +0.016 (-0.023, +0.056) |
+| DCE (3 phases) | ICC ≥ 0.50 | -0.007 (-0.051, +0.045) | -0.005 (-0.018, +0.009) |
+| DCE (3 phases) | ICC ≥ 0.75 | -0.009 (-0.109, +0.087) | +0.006 (-0.016, +0.027) |
+| DCE (3 phases) | ICC ≥ 0.90 | -0.001 (-0.097, +0.095) | +0.002 (-0.022, +0.025) |
+| DCE (3 phases) | ICC-weighted | -0.015 (-0.119, +0.092) | -0.013 (-0.043, +0.011) |
+| All five | ICC ≥ 0.50 | +0.005 (-0.030, +0.050) | -0.002 (-0.017, +0.013) |
+| All five | ICC ≥ 0.75 | +0.020 (-0.072, +0.116) | +0.011 (-0.014, +0.034) |
+| All five | ICC ≥ 0.90 | +0.005 (-0.076, +0.086) | +0.004 (-0.021, +0.026) |
+| All five | ICC-weighted | +0.010 (-0.093, +0.109) | -0.003 (-0.026, +0.020) |
+
+<span id="_Reftcontr"></span>**Table S3.** Difference in
+AUC on the second reader's masks between each strategy and the Mask
+1-only baseline for every source and combination, with 95%
+patient-cluster bootstrap intervals (logistic regression and extra
+trees).
+
+**Abbreviations and notes:** AUC, area under the ROC curve; ICC,
+intraclass correlation coefficient; DCE, dynamic contrast-enhanced.
+Positive differences favor the strategy. None of the 64 intervals
+excludes zero. The primary comparison was the ICC-weighted strategy for
+all five sources with logistic regression.
+
+Supplementary [Table S4](#_Reftagjac) gives, for logistic regression,
+the agreement between the predictions obtained from the two readers'
+masks and the overlap of the selected features when the readers' roles
+in training were swapped.
+
+| **Source / combination** | **Mask 1 only** | **ICC ≥ 0.50** | **ICC ≥ 0.75** | **ICC ≥ 0.90** | **ICC-weighted** |
+|----|:--:|:--:|:--:|:--:|:--:|
+| Pre | 0.66 / 0.28 | 0.67 / 0.28 | 0.83 / 0.24 | 0.91 / 0.27 | 0.63 / 0.27 |
+| Post1 | 0.64 / 0.26 | 0.65 / 0.26 | 0.90 / 0.32 | 0.90 / 0.35 | 0.85 / 0.36 |
+| Post2 | 0.73 / 0.31 | 0.77 / 0.32 | 0.93 / 0.39 | 0.92 / 0.39 | 0.93 / 0.34 |
+| T2 | 0.67 / 0.35 | 0.69 / 0.36 | 0.82 / 0.43 | 0.84 / 0.52 | 0.65 / 0.39 |
+| ADC | 0.75 / 0.45 | 0.79 / 0.46 | 0.91 / 0.44 | 0.88 / 0.40 | 0.75 / 0.44 |
+| ADC+Post1+Pre | 0.67 / 0.23 | 0.69 / 0.24 | 0.90 / 0.30 | 0.90 / 0.33 | 0.90 / 0.34 |
+| DCE (3 phases) | 0.78 / 0.20 | 0.80 / 0.19 | 0.94 / 0.22 | 0.94 / 0.22 | 0.95 / 0.21 |
+| All five | 0.79 / 0.20 | 0.80 / 0.21 | 0.94 / 0.22 | 0.93 / 0.20 | 0.93 / 0.21 |
+
+<span id="_Reftagjac"></span>**Table S4.** Reader
+independence by MRI source and strategy for logistic regression:
+Spearman correlation between predictions from the first and second
+reader's masks, followed by the Jaccard overlap of the selected features
+after swapping the readers' roles.
+
+**Abbreviations and notes:** Each cell shows Spearman correlation /
+Jaccard index. ICC, intraclass correlation coefficient; DCE, dynamic
+contrast-enhanced.
+
+## Reproducible feature clusters
+
+Supplementary [Table S5](#_Reftclauc) gives the AUC on the second
+reader's masks for every source and cluster variant, and Supplementary
+[Table S6](#_Reftclicc) gives the mean ICC of the model inputs on
+held-out lesions and the agreement of predictions between the readers'
+masks.
+
+| **Source / combination** | **Mask 1 only** | **Feature ICC ≥ 0.75** | **Feature ICC ≥ 0.90** | **Clusters, no filter** | **Mean, ICC ≥ 0.75** | **Mean, ICC ≥ 0.90** | **Best, ICC ≥ 0.75** | **Best, ICC ≥ 0.90** |
+|----|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Pre | 0.50 / 0.48 | 0.50 / 0.41 | 0.46 / 0.40 | 0.49 / 0.48 | 0.56 / 0.46 | 0.50 / 0.41 | 0.51 / 0.49 | 0.43 / 0.47 |
+| Post1 | 0.59 / 0.61 | 0.60 / 0.63 | 0.60 / 0.62 | 0.56 / 0.62 | 0.63 / 0.61 | 0.63 / 0.62 | 0.53 / 0.58 | 0.60 / 0.62 |
+| Post2 | 0.60 / 0.65 | 0.62 / 0.65 | 0.61 / 0.66 | 0.57 / 0.67 | 0.62 / 0.63 | 0.63 / 0.65 | 0.56 / 0.59 | 0.59 / 0.66 |
+| T2 | 0.60 / 0.59 | 0.64 / 0.62 | 0.67 / 0.63 | 0.53 / 0.58 | 0.52 / 0.61 | 0.56 / 0.62 | 0.55 / 0.62 | 0.54 / 0.63 |
+| ADC | 0.64 / 0.59 | 0.66 / 0.59 | 0.63 / 0.54 | 0.61 / 0.63 | 0.63 / 0.62 | 0.59 / 0.56 | 0.61 / 0.58 | 0.58 / 0.55 |
+| ADC+Post1+Pre | 0.59 / 0.60 | 0.62 / 0.61 | 0.59 / 0.61 | 0.63 / 0.62 | 0.69 / 0.60 | 0.72 / 0.59 | 0.61 / 0.58 | 0.68 / 0.58 |
+| DCE (3 phases) | 0.60 / 0.63 | 0.59 / 0.64 | 0.60 / 0.64 | 0.58 / 0.63 | 0.69 / 0.62 | 0.71 / 0.66 | 0.59 / 0.61 | 0.65 / 0.67 |
+| All five | 0.59 / 0.63 | 0.61 / 0.64 | 0.60 / 0.64 | 0.57 / 0.60 | 0.57 / 0.59 | 0.64 / 0.61 | 0.50 / 0.52 | 0.51 / 0.56 |
+
+<span id="_Reftclauc"></span>**Table S5.** AUC on the
+second reader's masks by source and feature strategy, including clusters
+of reproducible features (logistic regression / extra trees; independent
+lesions, patient-grouped cross-validation).
+
+**Abbreviations and notes:** AUC, area under the ROC curve; ICC,
+intraclass correlation coefficient; DCE, dynamic contrast-enhanced.
+Mean, sign-aligned mean of the z-scored members of each cluster; best,
+member with the highest training-fold ICC; clusters without filter were
+built from all features. Each cell shows logistic regression / extra
+trees.
+
+| **Source / combination** | **Mask 1 only** | **Feature ICC ≥ 0.75** | **Feature ICC ≥ 0.90** | **Clusters, no filter** | **Mean, ICC ≥ 0.75** | **Mean, ICC ≥ 0.90** | **Best, ICC ≥ 0.75** | **Best, ICC ≥ 0.90** |
+|----|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Pre | 0.80 / 0.66 | 0.87 / 0.83 | 0.91 / 0.91 | 0.74 / 0.55 | 0.85 / 0.82 | 0.95 / 0.92 | 0.82 / 0.82 | 0.90 / 0.97 |
+| Post1 | 0.83 / 0.64 | 0.89 / 0.90 | 0.90 / 0.90 | 0.73 / 0.63 | 0.89 / 0.98 | 0.95 / 0.98 | 0.85 / 0.85 | 0.89 / 0.95 |
+| Post2 | 0.83 / 0.73 | 0.88 / 0.93 | 0.90 / 0.92 | 0.74 / 0.66 | 0.91 / 0.98 | 0.92 / 0.98 | 0.89 / 0.89 | 0.89 / 0.96 |
+| T2 | 0.83 / 0.67 | 0.88 / 0.82 | 0.91 / 0.84 | 0.80 / 0.54 | 0.88 / 0.82 | 0.92 / 0.83 | 0.87 / 0.84 | 0.89 / 0.84 |
+| ADC | 0.83 / 0.75 | 0.89 / 0.91 | 0.91 / 0.88 | 0.82 / 0.62 | 0.92 / 0.85 | 0.94 / 0.80 | 0.91 / 0.80 | 0.94 / 0.81 |
+| ADC+Post1+Pre | 0.84 / 0.67 | 0.89 / 0.90 | 0.90 / 0.90 | 0.82 / 0.75 | 0.88 / 0.93 | 0.94 / 0.93 | 0.84 / 0.90 | 0.91 / 0.92 |
+| DCE (3 phases) | 0.86 / 0.78 | 0.89 / 0.94 | 0.90 / 0.94 | 0.75 / 0.67 | 0.86 / 0.97 | 0.94 / 0.98 | 0.82 / 0.89 | 0.88 / 0.95 |
+| All five | 0.86 / 0.79 | 0.90 / 0.94 | 0.91 / 0.93 | 0.80 / 0.71 | 0.88 / 0.93 | 0.92 / 0.92 | 0.85 / 0.88 | 0.89 / 0.92 |
+
+<span id="_Reftclicc"></span>**Table S6.** Reader
+independence of the model inputs by source and feature strategy
+(logistic regression): mean ICC of the ten model inputs between the two
+readers on held-out lesions, followed by the Spearman correlation
+between predictions from the two readers' masks.
+
+**Abbreviations and notes:** ICC, intraclass correlation coefficient;
+DCE, dynamic contrast-enhanced. Each cell shows mean input ICC /
+prediction agreement. Mean and best are the cluster-score variants
+defined in the main text.
+
+## Pre-specification
+
+Supplementary [Table S7](#_Reftprereg) summarizes the pre-specification
+of the primary comparisons and its dated amendments; each entry was
+written before the corresponding results were inspected.
+
+| **Date** | **Content** |
+|----|----|
+| 2026-11-27 | Question, primary endpoint (ICC-weighted score versus Mask 1 only, all five sources, logistic regression, AUC on the second reader's masks with a patient-cluster bootstrap interval), secondary endpoints, new ICC-weighted method, rules for reporting null results. |
+| 2026-11-27 | Amendment 1: cohort restricted to lesions with a non-identical second-reader mask and overlap between readers; labels from the BI-RADS category of the breast. |
+| 2026-11-28 | Amendment 2: reproducible feature clusters as model input; primary comparison for clusters (mean clusters at ICC ≥ 0.75 versus Mask 1 only, all five sources, logistic regression). |
+| 2026-12-01 | Amendment 3: analysis set defined as the 127 independent lesions; both primary comparisons run once on this set. |
+
+<span id="_Reftprereg"></span>**Table S7.**
+Pre-specification of the analyses and dated amendments (recorded in a
+specification file in the code repository).
+
+**Abbreviations and notes:** BI-RADS, Breast Imaging Reporting and Data
+System; ICC, intraclass correlation coefficient; AUC, area under the ROC
+curve. All amendments preceded the analysis of the data they concern.
